@@ -11,6 +11,7 @@ const PAGINAS = [
   "/examenes",
   "/metodologia",
   "/privacidad",
+  "/propuestas",
 ];
 
 function vigilarErrores(page: Page) {
