@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/* Umbral: noche profunda con tono azul, texto blanco cálido y un solo */
+/* acento "volt" (lima eléctrica, el color de la ropa de correr) para   */
+/* lo que se toca. Verde = hecho / listo. Ámbar = con cuidado.          */
+/* Rojo = descanso o alerta. Texto con contraste WCAG AA.               */
+/* ------------------------------------------------------------------ */
+
+:root {
+  color-scheme: dark;
+
+  --bg: #06070b;
+  --surface: #0c0e14;
+  --surface-2: #131722;
+  --surface-3: #1b2030;
+  --border: rgb(255 255 255 / 0.08);
+  --border-strong: rgb(255 255 255 / 0.16);
+
+  --text: #f4f5f1;
+  --text-muted: #a6adbb;
+  --text-subtle: #8b93a3;
+
+  --volt: #d4ff3a;
+  --volt-ink: #0b0d05;
+  --volt-soft: rgb(212 255 58 / 0.12);
+
+  --ok: #3fd68f;
+  --ok-soft: rgb(63 214 143 / 0.13);
+  --cuidado: #f5b544;
+  --cuidado-soft: rgb(245 181 68 / 0.13);
+  --alerta: #ff6b7a;
+  --alerta-soft: rgb(255 107 122 / 0.13);
+
+  /* Gráficos (validados contra --surface con la guía de visualización). */
+  --serie-forma: #3d8fe6;
+  --serie-fatiga: #d9802e;
+  --z1: #7d8799;
+  --z2: #2f8fd8;
+  --z3: #1f9e66;
+  --z4: #c98a1e;
+  --z5: #e0505f;
+
+  --header-height: 3.75rem;
+  --tabbar-height: 4.25rem;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-text-subtle: var(--text-subtle);
+  --color-volt: var(--volt);
+  --color-volt-ink: var(--volt-ink);
+  --color-volt-soft: var(--volt-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-cuidado: var(--cuidado);
+  --color-cuidado-soft: var(--cuidado-soft);
+  --color-alerta: var(--alerta);
+  --color-alerta-soft: var(--alerta-soft);
+  --color-forma: var(--serie-forma);
+  --color-fatiga: var(--serie-fatiga);
+  --color-z1: var(--z1);
+  --color-z2: var(--z2);
+  --color-z3: var(--z3);
+  --color-z4: var(--z4);
+  --color-z5: var(--z5);
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
+}
+
+html {
+  background: var(--bg);
+  color: var(--text);
+  -webkit-tap-highlight-color: transparent;
+  scroll-padding-top: calc(var(--header-height) + 1rem);
+}
+
+body {
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--volt);
+  color: var(--volt-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--volt);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Números que no bailan al cambiar. */
+.cifra {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* Botones: relieve visible, se hunden al tocarlos (en celular no hay hover que avise). */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1.15rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  transition:
+    transform 0.12s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+  cursor: pointer;
+}
+.boton:active {
+  transform: translateY(1px) scale(0.98);
+}
+.boton-volt {
+  background: var(--volt);
+  color: var(--volt-ink);
+  box-shadow:
+    inset 0 -2px 0 rgb(0 0 0 / 0.18),
+    0 6px 24px -10px rgb(212 255 58 / 0.55);
+}
+.boton-volt:hover {
+  background: #e2ff6e;
+}
+.boton-borde {
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text);
+  box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.3);
+}
+.boton-borde:hover {
+  background: var(--surface-3);
+}
+.boton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.tarjeta {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+}
+
+.campo {
+  width: 100%;
+  min-height: 2.9rem;
+  border-radius: 0.8rem;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  padding: 0 0.9rem;
+  font-size: 16px; /* 16 px: el iPhone no hace zoom al escribir */
+  color: var(--text);
+}
+.campo:focus {
+  outline: 2px solid var(--volt);
+  outline-offset: 0;
+}
+
+.etiqueta {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+}
+
+/* Fila que se desliza con el dedo, sin barra gris. */
+.deslizable {
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+}
+.deslizable::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,33 @@
+# Umbral — decisiones
+
+Cada decisión con su razón. "Aprobada" = la persona la confirmó; "propuesta" = la tomé yo para avanzar
+(la persona pidió el 2026-12-09 no preguntar y mejorar juntos después).
+
+- **D1 · Nombre "Umbral"** (propuesta). Por el umbral de lactato, el ritmo que más pesa al entrenar
+  fondo, y por "cruzar el umbral" de la meta. Corto, en español, sin conflicto visible en Vercel/GitHub.
+- **D2 · Local-first, sin base de datos** (propuesta). Son datos de salud: guardarlos solo en el
+  navegador evita custodiarlos, simplifica la ley 21.719 y no requiere cuentas para empezar. Contra:
+  no se sincroniza entre dispositivos (se exporta/importa). Supabase queda para M4.
+- **D3 · Reglas explicables antes que IA** (propuesta). El plan y los ajustes salen de fórmulas
+  publicadas (Daniels, Banister, Karvonen, Swain) en funciones puras y probadas. Así cada cambio se
+  explica con números y no cuesta dinero por uso. La IA (Claude) entra en M3 (exámenes) y M5 (notas).
+- **D4 · Strava por OAuth con cookie cifrada** (propuesta). El servidor pide las actividades y las
+  entrega al navegador sin guardarlas. La llave de cifrado se deriva del secreto de Strava: no hay otro
+  secreto que administrar.
+- **D5 · Garmin por archivos y vía Strava** (propuesta). La API oficial de Garmin exige aprobación de
+  empresa; los archivos .fit/.zip se leen en el navegador sin subirlos.
+- **D6 · Identidad** (propuesta). Noche azulada (#06070b), texto blanco cálido, acento volt #d4ff3a
+  (color de ropa de correr) solo para lo tocable; Geist y Geist Mono. Paleta de gráficos validada con
+  la guía de visualización (forma azul, fatiga naranja; zonas siempre con número).
+- **D7 · Portada "la temporada en 3D"** (propuesta, siguiendo la skill visuales-que-explican). Cada
+  punto es un km del plan; capítulos que avanzan solos (plan → lo corrido → un mal día → su forma) con
+  pausa. Todos los números salen del motor real sobre el atleta de ejemplo, marcado como ejemplo.
+- **D8 · El plan se guarda como {creado, vdot} y se regenera** (técnica). Los ajustes se calculan al
+  vuelo sobre el plan base, así nunca se pierden ni se acumulan cambios silenciosos.
+- **D9 · Cambios de ritmo acotados** (técnica). La forma estimada por pulso cambia los ritmos solo si se
+  aleja 1,5 puntos VDOT (hacia arriba) o 2 (hacia abajo), y como máximo 2 puntos por ajuste. Las semanas
+  pasadas no cambian.
+- **D10 · Sesiones saltadas no se recuperan** (entrenamiento). Amontonar sesiones fuertes cansa más de
+  lo que aporta; se avisa y se sigue.
+- **D11 · Campos numéricos como texto** (técnica). `type=number` rechaza "7,5" en navegadores en
+  español; se usa `inputMode="decimal"` y se acepta coma.
