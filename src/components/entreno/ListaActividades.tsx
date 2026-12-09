@@ -2,9 +2,11 @@
 
 import { Trash2 } from "lucide-react";
 import Link from "next/link";
+import { useMemo } from "react";
 import type { Estado } from "@/lib/almacen";
 import { borrarActividad } from "@/lib/almacen";
 import { estimarVdot, type Analisis } from "@/lib/entreno/ajustes";
+import { comentarActividad, perfilAtleta } from "@/lib/entreno/atleta";
 import { cargaDe, desacople } from "@/lib/entreno/carga";
 import { fechaCorta, hoyLocal } from "@/lib/entreno/fechas";
 import { ritmosDeVdot } from "@/lib/entreno/vdot";
@@ -34,6 +36,11 @@ export function ListaActividades({
   const vdot = a?.plan.vdot ?? estimarVdot(estado.actividades, pulso, hoyLocal()) ?? 40;
   const velUmbral = 1000 / (a?.plan.ritmos.umbral ?? ritmosDeVdot(vdot).umbral);
   const lista = [...estado.actividades].sort((x, y) => y.inicio.localeCompare(x.inicio));
+  // El mismo análisis de "Mi perfil" sirve para comentar cada actividad.
+  const atleta = useMemo(
+    () => perfilAtleta(estado.actividades, estado.perfil, estado.chequeos, hoyLocal()),
+    [estado],
+  );
   const delPlan = new Map(
     (a?.sesiones ?? []).filter((s) => s.actividad).map((s) => [s.actividad!.id, s]),
   );
@@ -58,7 +65,7 @@ export function ListaActividades({
         <div>
           <p className="etiqueta">Actividades</p>
           <h1 className="mt-1 text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
-            Lo que corriste
+            Tus actividades
           </h1>
         </div>
         <Link href="/conectar" className="boton boton-borde">
@@ -66,9 +73,8 @@ export function ListaActividades({
         </Link>
       </header>
       <p className="max-w-2xl text-sm text-text-muted">
-        Para cada una: carga (100 = una hora en tu umbral), zona de pulso media y, si el archivo lo
-        permite, cuánto se &quot;despegó&quot; tu pulso del ritmo en la segunda mitad. Menos de 5 %
-        indica una buena base aeróbica.
+        Cada una con un comentario: qué tan dura fue y cómo se compara con tus últimas 6 semanas en
+        ese deporte. La carga se mide en puntos (100 = una hora a tope sostenible).
       </p>
       <ul className="space-y-2">
         {lista.slice(0, 150).map((x) => {
@@ -76,6 +82,9 @@ export function ListaActividades({
           const carga = cargaDe(x, pulso, velUmbral, estado.perfil.sexo);
           const des = desacople(x);
           const ses = delPlan.get(x.id);
+          const nota = atleta
+            ? comentarActividad(x, estado.actividades, atleta, estado.perfil.sexo)
+            : null;
           return (
             <li key={x.id} className="tarjeta flex flex-wrap items-center gap-x-5 gap-y-2 p-4">
               <div className="min-w-0 flex-1 basis-56">
@@ -85,6 +94,14 @@ export function ListaActividades({
                 <p className="mt-0.5 truncate font-semibold">{x.nombre}</p>
                 {ses ? <p className="text-xs text-text-muted">Cumple: {ses.titulo}</p> : null}
               </div>
+              {nota ? (
+                <p className="order-last basis-full text-sm leading-relaxed text-text-muted">
+                  <span className="mr-2 inline-flex h-5 items-center rounded-full bg-surface-2 px-2 text-xs font-semibold text-text">
+                    {nota.etiqueta}
+                  </span>
+                  {nota.texto}
+                </p>
+              ) : null}
               <dl className="cifra flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
                 {km > 0 ? (
                   <div>

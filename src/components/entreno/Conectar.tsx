@@ -1,13 +1,15 @@
 "use client";
 
-import { Download, FileUp, RefreshCw, Trash2, Upload } from "lucide-react";
+import { ArrowRight, Download, FileUp, RefreshCw, Trash2, Upload } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { z } from "zod";
 import {
   activarEjemplo,
   agregarActividades,
   borrarTodo,
+  completarPerfil,
   exportarDatos,
   guardarPerfil,
   importarDatos,
@@ -45,7 +47,12 @@ function useStrava() {
   return [estado, setEstado] as const;
 }
 
-const respuestaSchema = z.object({ actividades: z.array(actividadSchema) });
+const respuestaSchema = z.object({
+  actividades: z.array(actividadSchema),
+  atleta: z
+    .object({ nombre: z.string().optional(), sexo: z.enum(["f", "m"]).optional() })
+    .nullish(),
+});
 
 function TarjetaStrava({ ejemplo, ultima }: { ejemplo: boolean; ultima: string | null }) {
   const [estado, setEstado] = useStrava();
@@ -56,24 +63,29 @@ function TarjetaStrava({ ejemplo, ultima }: { ejemplo: boolean; ultima: string |
     return p ? (MENSAJES_STRAVA[p] ?? null) : null;
   });
   const yaSincronizo = useRef(false);
+  const router = useRouter();
 
-  const sincronizar = async (dias = 120) => {
+  /** Trae las actividades; devuelve true si funcionó. */
+  const sincronizar = async (dias = 120): Promise<boolean> => {
     setTrabajando(true);
     try {
       const r = await fetch(`/api/strava/actividades?dias=${dias}`, { cache: "no-store" });
       if (r.status === 401) {
         setEstado((e) => (e ? { ...e, conectado: false } : e));
         setAviso("La conexión con Strava venció. Vuelve a conectar.");
-        return;
+        return false;
       }
       if (!r.ok) throw new Error();
       const d = respuestaSchema.parse(await r.json());
       const { agregadas, repetidas } = agregarActividades(d.actividades, true);
+      if (d.atleta) completarPerfil(d.atleta);
       setAviso(
         `Listo: ${agregadas} actividades nuevas${repetidas ? ` y ${repetidas} que ya estaban` : ""}.`,
       );
+      return true;
     } catch {
       setAviso("Strava no respondió. Intenta de nuevo en un momento.");
+      return false;
     } finally {
       setTrabajando(false);
     }
@@ -87,8 +99,9 @@ function TarjetaStrava({ ejemplo, ultima }: { ejemplo: boolean; ultima: string |
       new URLSearchParams(window.location.search).get("strava") === "ok"
     ) {
       yaSincronizo.current = true;
-      void sincronizar(120);
       window.history.replaceState(null, "", "/conectar");
+      // Recién conectado, lo primero es el análisis de la persona.
+      void sincronizar(120).then((ok) => ok && router.push("/perfil"));
     }
   }, [estado?.conectado]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -116,7 +129,7 @@ function TarjetaStrava({ ejemplo, ultima }: { ejemplo: boolean; ultima: string |
           <p className="text-sm text-text-muted">
             {estado?.conectado
               ? `Conectado${estado.nombre ? ` como ${estado.nombre}` : ""}${ultima ? ` · traído ${fechaCorta(ultima.slice(0, 10))}` : ""}`
-              : "Trae tus carreras con pulso, ritmo y desnivel."}
+              : "Trae trote, bici y natación con pulso, ritmo y desnivel."}
           </p>
         </div>
       </div>
@@ -144,6 +157,10 @@ function TarjetaStrava({ ejemplo, ultima }: { ejemplo: boolean; ultima: string |
               />
               {trabajando ? "Trayendo…" : "Traer lo nuevo"}
             </button>
+            <Link href="/perfil" className="boton boton-borde">
+              Ver mi análisis
+              <ArrowRight aria-hidden="true" className="size-4" />
+            </Link>
             <button type="button" className="boton boton-borde" onClick={desconectar}>
               Desconectar
             </button>
@@ -267,6 +284,10 @@ function TarjetaArchivos({ ejemplo }: { ejemplo: boolean }) {
           Configuración → Aplicaciones de terceros) y conecta Strava arriba.
         </p>
       </details>
+      <p className="mt-3 rounded-xl bg-surface-2 px-3 py-2 text-sm text-text-muted">
+        ¿Botón directo con Garmin? Garmin tiene pausadas las solicitudes nuevas para conectarse a su
+        sistema. Apenas las reabra, Umbral postula; mientras, Strava o los archivos traen lo mismo.
+      </p>
     </section>
   );
 }

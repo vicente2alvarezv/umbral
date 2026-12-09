@@ -10,13 +10,13 @@ mostrando sus cálculos.
 
 ## Riesgos investigados (2026-12-09)
 
-| Riesgo         | Qué se sabe                                                                                                                                                                                                             | Cómo lo rodea el diseño                                                                                                                                                       |
-| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| API de Garmin  | La conexión directa (Garmin Connect Developer Program: Health/Activity API) exige postular como empresa y aprobación. No es inmediata.                                                                                  | Archivos .fit/.gpx/.tcx/.zip leídos en el navegador + vía Strava (Garmin se sincroniza solo con Strava). Postular cuando haya usuarios.                                       |
-| API de Strava  | Las apps nuevas parten con capacidad para 1 atleta (el dueño) hasta que Strava revisa la app y sube el cupo. Exige mostrar "Compatible con Strava" y usar su botón oficial. Los datos solo pueden mostrarse a su dueño. | Conexión lista en código; se habilita con `STRAVA_CLIENT_ID/SECRET`. Antes de abrir al público: pedir aumento de cupo y poner el botón oficial. Cada persona ve solo lo suyo. |
-| Datos de salud | Pulso, sueño y exámenes son datos sensibles (Ley 21.719, vigente desde dic 2026).                                                                                                                                       | Sin base de datos: todo vive en el navegador. Exportar y borrar en un toque. Exámenes (M3) con consentimiento explícito.                                                      |
-| Consejo médico | Un entrenador automático no puede diagnosticar.                                                                                                                                                                         | Avisos claros; con dolor que impide correr, descanso y derivar a un profesional.                                                                                              |
-| Evidencia      | El índice fatiga/estado físico (ACWR) se discute en la literatura.                                                                                                                                                      | Se usa como alerta prudente y se dice en la metodología.                                                                                                                      |
+| Riesgo         | Qué se sabe                                                                                                                                                                                                                                                                                            | Cómo lo rodea el diseño                                                                                                                                                       |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| API de Garmin  | La conexión directa (Garmin Connect Developer Program: Health/Activity API) exige postular como empresa y aprobación. Revisado el 2026-12-09: Garmin tiene **pausadas las solicitudes nuevas** (sin fecha de reapertura, según su foro y the5krunner, sep 2026). Sin costo de licencia según terceros. | Archivos .fit/.gpx/.tcx/.zip leídos en el navegador + vía Strava (Garmin se sincroniza solo con Strava). Postular cuando haya usuarios.                                       |
+| API de Strava  | Las apps nuevas parten con capacidad para 1 atleta (el dueño) hasta que Strava revisa la app y sube el cupo. Exige mostrar "Compatible con Strava" y usar su botón oficial. Los datos solo pueden mostrarse a su dueño.                                                                                | Conexión lista en código; se habilita con `STRAVA_CLIENT_ID/SECRET`. Antes de abrir al público: pedir aumento de cupo y poner el botón oficial. Cada persona ve solo lo suyo. |
+| Datos de salud | Pulso, sueño y exámenes son datos sensibles (Ley 21.719, vigente desde dic 2026).                                                                                                                                                                                                                      | Sin base de datos: todo vive en el navegador. Exportar y borrar en un toque. Exámenes (M3) con consentimiento explícito.                                                      |
+| Consejo médico | Un entrenador automático no puede diagnosticar.                                                                                                                                                                                                                                                        | Avisos claros; con dolor que impide correr, descanso y derivar a un profesional.                                                                                              |
+| Evidencia      | El índice fatiga/estado físico (ACWR) se discute en la literatura.                                                                                                                                                                                                                                     | Se usa como alerta prudente y se dice en la metodología.                                                                                                                      |
 
 ## Hitos
 
@@ -26,6 +26,10 @@ mostrando sus cálculos.
 - **M2 — Strava en vivo:** crear la app en strava.com/settings/api, poner las llaves en Vercel, pedir
   aumento de cupo, botón oficial. Sincronizar al abrir el sitio. Traer "streams" para el despegue del
   pulso en actividades de Strava.
+- **M2b — Mi perfil (hecho, 2026-12-09, pedido por la persona):** apenas alguien conecta Strava o sube
+  archivos, `/perfil` lo analiza sin plan: horas por deporte, carga de todos los deportes, reparto de
+  intensidad, competencias encadenadas (triatlón), nivel corriendo, zonas. Cada actividad trae un
+  comentario. Primer caso real: una triatleta (nado, bici, trote y fuerza; 70.3 el 29 nov).
 - **M3 — Exámenes de sangre (pedido por la persona):** subir PDF o foto; Claude (visión, salida
   estructurada con Zod) extrae marcadores y rangos; se cruzan con el entrenamiento (ferritina baja + pulso
   alto en rodajes suaves, etc.). Requiere API de Claude (costo por uso, se avisa antes) y consentimiento.
@@ -36,7 +40,10 @@ mostrando sus cálculos.
 
 ## Pendientes explícitos
 
-- Habilitar Strava (necesita que la persona cree la app; 5 minutos).
+- Strava habilitado el 2026-12-09 (cupo 1 atleta). Falta subir a 10 (la persona entra a Strava en el
+  navegador de la app) y, para abrir al público, pedir más cupo con el botón oficial.
+- Garmin directo: postular cuando Garmin reabra las solicitudes. Mientras, Strava y archivos.
+- El plan sigue siendo solo de trote: para triatletas, sumar natación y bici al plan (M5).
 - Probar en un iPhone y un Android reales y dentro del navegador de Instagram/WhatsApp.
 - Probar con archivos .fit reales de un Garmin (hoy probado con GPX sintético en las pruebas).
 - Revisión legal de la página de privacidad (marcada como borrador).

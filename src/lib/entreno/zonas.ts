@@ -25,7 +25,12 @@ export function pulsoBase(
   const estimado: string[] = [];
   let fcMax = perfil.fcMax;
   if (!fcMax) {
-    const observado = Math.max(0, ...actividades.map((a) => a.fcMax ?? 0));
+    // El más alto registrado, salvo que sea un salto aislado del sensor (8+ ppm sobre el segundo).
+    const altos = actividades
+      .map((a) => a.fcMax ?? 0)
+      .filter((x) => x > 0)
+      .sort((a, b) => b - a);
+    const observado = altos.length >= 2 && altos[0]! - altos[1]! > 8 ? altos[1]! : (altos[0] ?? 0);
     if (observado >= 150) {
       fcMax = Math.round(observado);
       estimado.push(`pulso máximo: el más alto de tus actividades (${fcMax})`);

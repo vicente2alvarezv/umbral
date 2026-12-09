@@ -4,6 +4,7 @@ import {
   cifrar,
   COOKIE,
   configStrava,
+  datosAtleta,
   descifrar,
   OPCIONES_COOKIE,
   sesionVigente,
@@ -19,9 +20,17 @@ export async function GET(req: NextRequest) {
   try {
     const { sesion: vigente, renovada } = await sesionVigente(cfg, sesion);
     const despues = Math.floor(Date.now() / 1000) - dias * 86400;
-    const actividades = await actividadesDesde(vigente.acceso, despues);
+    const [actividades, atleta] = await Promise.all([
+      actividadesDesde(vigente.acceso, despues),
+      datosAtleta(vigente.acceso),
+    ]);
     const res = NextResponse.json(
-      { actividades, nombre: vigente.nombre ?? null, traidoEn: new Date().toISOString() },
+      {
+        actividades,
+        nombre: vigente.nombre ?? null,
+        atleta,
+        traidoEn: new Date().toISOString(),
+      },
       { headers: { "Cache-Control": "no-store" } },
     );
     if (renovada) res.cookies.set(COOKIE, await cifrar(vigente, cfg.secreto), OPCIONES_COOKIE);

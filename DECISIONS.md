@@ -31,6 +31,15 @@ Cada decisión con su razón. "Aprobada" = la persona la confirmó; "propuesta" 
   lo que aporta; se avisa y se sigue.
 - **D11 · Campos numéricos como texto** (técnica). `type=number` rechaza "7,5" en navegadores en
   español; se usa `inputMode="decimal"` y se acepta coma.
+- **D13 · "Mi perfil" analiza sin plan** (pedida por la persona el 2026-12-09). Al conectar, lo primero
+  es el análisis de la persona, no crear un plan: la carga suma todos los deportes (TRIMP por pulso),
+  el nivel corriendo sale de la mejor carrera continua de 3 meses (sin contar el trote de un triatlón)
+  y lo estimado se dice como estimado. Tras la primera sincronización con Strava se abre `/perfil`.
+- **D14 · Duplicados del rodillo** (técnica). MyWhoosh/Zwift y el reloj graban la misma sesión: se
+  consideran la misma si son del mismo deporte, empiezan con menos de 3 min y duran lo mismo (±6 %)
+  y una no tiene distancia; queda la copia más completa. También se limpia lo ya guardado.
+- **D15 · Garmin por ahora vía Strava y archivos** (propuesta). Garmin pausó las solicitudes nuevas
+  a su API; se postula apenas reabra.
 - **D12 · Portada "Recalculando"** (aprobada por la persona el 2026-12-09; reemplaza a D7). La temporada
   en 3D no se entendía. Tras dos rondas de propuestas, la persona eligió la metáfora del GPS: pasa algo
   (amaneciste cansado, quedó una sesión sin hacer, estás más rápido) y Umbral rehace el camino a la

@@ -7,6 +7,7 @@ export const SITIO = {
 };
 
 export const NAVEGACION = [
+  { href: "/perfil", nombre: "Perfil" },
   { href: "/hoy", nombre: "Hoy" },
   { href: "/plan", nombre: "Plan" },
   { href: "/actividades", nombre: "Actividades" },

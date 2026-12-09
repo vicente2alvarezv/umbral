@@ -4,7 +4,8 @@ import { useMemo, useSyncExternalStore } from "react";
 import { z } from "zod";
 import { analizar, type Analisis } from "@/lib/entreno/ajustes";
 import { atletaDeEjemplo } from "@/lib/entreno/demo";
-import { diaDeIso, hoyLocal } from "@/lib/entreno/fechas";
+import { quitarDuplicados, sumarSinRepetir } from "@/lib/entreno/duplicados";
+import { hoyLocal } from "@/lib/entreno/fechas";
 import { generarPlan } from "@/lib/entreno/plan";
 import {
   actividadSchema,
@@ -90,7 +91,8 @@ function construir(): Estado {
     perfil: g.perfil,
     objetivo: g.objetivo,
     plan,
-    actividades: g.actividades,
+    // Lo guardado antes de la regla del rodillo puede traer copias: se limpian al leer.
+    actividades: quitarDuplicados(g.actividades),
     chequeos: g.chequeos,
     stravaSincronizado: g.stravaSincronizado,
   };
@@ -180,7 +182,20 @@ export function guardarPerfil(perfil: Perfil) {
   escribir((g) => ({ ...g, perfil }));
 }
 
-/** Suma actividades sin duplicar: mismo id, o misma hora de inicio (±3 min) y distancia (±3 %). */
+/** Completa el perfil con lo que llega de Strava, sin pisar lo que la persona ya escribió. */
+export function completarPerfil(parcial: Perfil) {
+  escribir((g) => {
+    const p = { ...g.perfil };
+    if (!p.nombre && parcial.nombre) p.nombre = parcial.nombre.slice(0, 40);
+    if (!p.sexo && parcial.sexo) p.sexo = parcial.sexo;
+    return { ...g, perfil: p };
+  });
+}
+
+/**
+ * Suma actividades sin duplicar (ver duplicados.ts): mismo id, misma hora y distancia, o el
+ * rodillo grabado dos veces. Si llegan dos copias, queda la más completa.
+ */
 export function agregarActividades(
   nuevas: Actividad[],
   deStrava = false,
@@ -188,30 +203,12 @@ export function agregarActividades(
   let agregadas = 0;
   let repetidas = 0;
   escribir((g) => {
-    const lista = [...g.actividades];
-    for (const a of nuevas) {
-      const t = Date.parse(a.inicio);
-      const igual = lista.findIndex(
-        (b) =>
-          b.id === a.id ||
-          (diaDeIso(b.inicio) === diaDeIso(a.inicio) &&
-            Math.abs(Date.parse(b.inicio) - t) < 180_000 &&
-            Math.abs(b.distanciaM - a.distanciaM) <= Math.max(150, a.distanciaM * 0.03)),
-      );
-      if (igual >= 0) {
-        // Si llega la misma actividad desde un archivo, gana el archivo (trae las mitades).
-        if (a.mitades && !lista[igual]!.mitades)
-          lista[igual] = { ...lista[igual]!, mitades: a.mitades };
-        repetidas++;
-      } else {
-        lista.push(a);
-        agregadas++;
-      }
-    }
-    lista.sort((x, y) => x.inicio.localeCompare(y.inicio));
+    const r = sumarSinRepetir(g.actividades, nuevas);
+    agregadas = r.agregadas;
+    repetidas = r.repetidas;
     return {
       ...g,
-      actividades: lista,
+      actividades: r.lista,
       stravaSincronizado: deStrava ? new Date().toISOString() : g.stravaSincronizado,
     };
   });

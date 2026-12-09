@@ -1,12 +1,13 @@
 "use client";
 
-import { Activity, CalendarRange, Link2, Sun } from "lucide-react";
+import { Activity, CalendarRange, Link2, Sun, UserRound } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { NAVEGACION } from "@/config/sitio";
 import { Logo } from "./Logo";
 
 const ICONOS = {
+  "/perfil": UserRound,
   "/hoy": Sun,
   "/plan": CalendarRange,
   "/actividades": Activity,
@@ -38,7 +39,7 @@ export function Cabecera() {
         <div className="ml-auto flex items-center gap-1">
           <Link
             href="/metodologia"
-            className="hidden min-h-11 items-center rounded-full px-3 text-[0.95rem] text-text-muted hover:text-text sm:flex"
+            className="hidden min-h-11 items-center rounded-full px-3 text-[0.95rem] text-text-muted hover:text-text lg:flex"
           >
             Cómo funciona
           </Link>
@@ -51,7 +52,7 @@ export function Cabecera() {
   );
 }
 
-/** Barra inferior tipo app en el celular: los cuatro destinos a la mano del pulgar. */
+/** Barra inferior tipo app en el celular: los cinco destinos a la mano del pulgar. */
 export function BarraInferior() {
   const ruta = usePathname();
   if (ruta === "/" || ruta.startsWith("/empezar")) return null;
@@ -60,7 +61,7 @@ export function BarraInferior() {
       aria-label="Secciones"
       className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-bg/92 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
     >
-      <ul className="mx-auto grid h-(--tabbar-height) max-w-md grid-cols-4">
+      <ul className="mx-auto grid h-(--tabbar-height) max-w-md grid-cols-5">
         {NAVEGACION.map((n) => {
           const Icono = ICONOS[n.href];
           const esta = activo(ruta, n.href);

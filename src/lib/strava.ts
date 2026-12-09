@@ -149,6 +149,30 @@ export async function actividadesDesde(acceso: string, despues: number): Promise
   return out;
 }
 
+const atletaSchema = z.object({
+  firstname: z.string().nullish(),
+  sex: z.string().nullish(),
+});
+
+/** Nombre y sexo del perfil de Strava (el sexo afina la fórmula de carga). */
+export async function datosAtleta(
+  acceso: string,
+): Promise<{ nombre?: string; sexo?: "f" | "m" } | null> {
+  try {
+    const r = await fetch("https://www.strava.com/api/v3/athlete", {
+      headers: { Authorization: `Bearer ${acceso}` },
+      cache: "no-store",
+    });
+    if (!r.ok) return null;
+    const p = atletaSchema.safeParse(await r.json());
+    if (!p.success) return null;
+    const sexo = p.data.sex === "F" ? "f" : p.data.sex === "M" ? "m" : undefined;
+    return { nombre: p.data.firstname ?? undefined, sexo };
+  } catch {
+    return null;
+  }
+}
+
 export const OPCIONES_COOKIE = {
   httpOnly: true,
   secure: process.env.NODE_ENV === "production",

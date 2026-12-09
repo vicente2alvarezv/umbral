@@ -7,6 +7,7 @@ const PAGINAS = [
   "/hoy",
   "/plan",
   "/actividades",
+  "/perfil",
   "/conectar",
   "/examenes",
   "/metodologia",
@@ -53,7 +54,12 @@ test("el atleta de ejemplo muestra el entrenador trabajando", async ({ page }) =
   await page.goto("/plan");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Maratón (ejemplo)");
   await page.goto("/actividades");
-  await expect(page.getByRole("heading", { name: "Lo que corriste" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Tus actividades" })).toBeVisible();
+  await sinDesborde(page);
+  // Mi perfil analiza las mismas actividades, sin depender del plan
+  await page.goto("/perfil");
+  await expect(page.getByRole("heading", { name: "Lo que veo en tus datos" })).toBeVisible();
+  await expect(page.getByText(/^Entrenas como/)).toBeVisible();
   await sinDesborde(page);
   // Salir del ejemplo
   await page.goto("/hoy");
@@ -110,9 +116,12 @@ test("conectar explica el estado de Strava y acepta archivos", async ({ page }) 
   await expect(page.getByText("1 actividades nuevas.")).toBeVisible();
   await page.goto("/actividades");
   await expect(page.getByText("Trote de prueba")).toBeVisible();
+  // Sin plan, igual hay análisis
+  await page.goto("/perfil");
+  await expect(page.getByRole("heading", { name: "Así entrenas" })).toBeVisible();
 });
 
-for (const ruta of ["/", "/hoy", "/empezar", "/conectar"]) {
+for (const ruta of ["/", "/hoy", "/empezar", "/conectar", "/perfil"]) {
   test(`accesibilidad sin fallas graves en ${ruta}`, async ({ page }) => {
     await page.goto(ruta);
     await page.waitForLoadState("networkidle");
