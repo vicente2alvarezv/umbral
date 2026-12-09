@@ -31,3 +31,7 @@ Cada decisión con su razón. "Aprobada" = la persona la confirmó; "propuesta" 
   lo que aporta; se avisa y se sigue.
 - **D11 · Campos numéricos como texto** (técnica). `type=number` rechaza "7,5" en navegadores en
   español; se usa `inputMode="decimal"` y se acepta coma.
+- **D12 · Portada "Recalculando"** (aprobada por la persona el 2026-12-09; reemplaza a D7). La temporada
+  en 3D no se entendía. Tras dos rondas de propuestas, la persona eligió la metáfora del GPS: pasa algo
+  (amaneciste cansado, quedó una sesión sin hacer, estás más rápido) y Umbral rehace el camino a la
+  carrera, con capítulos que avanzan solos y pausa. Cifras del motor real sobre el atleta de ejemplo.

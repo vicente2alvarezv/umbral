@@ -13,7 +13,7 @@ import {
 import Link from "next/link";
 import { AjustesEjemplo } from "@/components/portada/AjustesEjemplo";
 import { BotonesPortada } from "@/components/portada/BotonesPortada";
-import { TemporadaViva } from "@/components/portada/TemporadaViva";
+import { Recalculando } from "@/components/portada/Recalculando";
 
 const PASOS = [
   {
@@ -74,21 +74,25 @@ export default function Home() {
           className="pointer-events-none absolute inset-x-0 top-0 h-[70vh] bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(212,255,58,0.08),transparent_70%)]"
           aria-hidden="true"
         />
-        <div className="relative mx-auto max-w-4xl px-4 pt-10 text-center sm:pt-16">
-          <p className="etiqueta">Entrenador personal para correr</p>
-          <h1 className="mx-auto mt-4 max-w-3xl text-[2.35rem] leading-[1.05] font-semibold tracking-[-0.045em] sm:text-6xl">
-            Un plan que se ajusta a cómo estás de verdad
-          </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-text-muted">
-            Umbral lee cada carrera que subes a Strava o tu Garmin, y cómo amaneciste. Con eso
-            ajusta tu plan cada día y te explica por qué.
-          </p>
-          <div className="mt-7 flex justify-center">
-            <BotonesPortada />
+        <div className="relative mx-auto grid max-w-6xl gap-6 px-4 pt-8 pb-6 [grid-template-areas:'t'_'v'_'x'] sm:pt-14 md:px-6 lg:grid-cols-[1fr_1.05fr] lg:gap-x-16 lg:gap-y-8 lg:[grid-template-areas:'t_v'_'x_v']">
+          <div className="[grid-area:t] lg:self-end">
+            <p className="etiqueta">Entrenador personal para correr</p>
+            <h1 className="mt-4 text-[2.35rem] leading-[1.05] font-semibold tracking-[-0.045em] sm:text-6xl">
+              Como el GPS: si algo cambia, recalcula tu camino a la meta
+            </h1>
           </div>
-        </div>
-        <div className="mt-4 sm:mt-6">
-          <TemporadaViva />
+          <div className="[grid-area:v] lg:self-center">
+            <Recalculando />
+          </div>
+          <div className="[grid-area:x] lg:self-start">
+            <p className="max-w-xl text-lg leading-relaxed text-text-muted">
+              Umbral lee cada carrera que subes a Strava o tu Garmin, y cómo amaneciste. Si dormiste
+              mal, te saltaste un día o vas más rápido, rehace tu semana y te dice por qué.
+            </p>
+            <div className="mt-7">
+              <BotonesPortada />
+            </div>
+          </div>
         </div>
       </section>
 

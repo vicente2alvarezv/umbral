@@ -7,7 +7,7 @@ import { diasEntre, diaSemana, hoyLocal, lunesDe, sumarDias, type Dia } from "@/
 import { DISTANCIAS, type Sesion, type TipoSesion } from "@/lib/entreno/tipos";
 import { predecirTiempo, velocidadParaVo2 } from "@/lib/entreno/vdot";
 
-// Todo lo que cuentan las propuestas sale de aquí: el motor real corriendo sobre el atleta de
+// Todo lo que cuenta la portada sale de aquí: el motor real corriendo sobre el atleta de
 // ejemplo, contado desde el martes de esta semana (el día de su sesión de umbral).
 
 export type DiaSemana = {
