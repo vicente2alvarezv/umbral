@@ -182,6 +182,27 @@ function Temporada() {
           0.03 + Math.max(0, 0.3 - rad) * 0.9;
       }
 
+    // Encuadre: cuánto ocupa la temporada en pantalla (con escala 1) en todo el vaivén del giro,
+    // incluidas las etiquetas. Con eso se elige la escala y el centro para que quepa completa.
+    const PITCH = 0.42;
+    const DIST = 16;
+    const caja0 = { x0: Infinity, x1: -Infinity, y0: Infinity, y1: -Infinity };
+    for (const yaw of [-0.84, -0.73, -0.62, -0.51, -0.4]) {
+      const [c, s, cp, sp] = [Math.cos(yaw), Math.sin(yaw), Math.cos(PITCH), Math.sin(PITCH)];
+      const puntos: [number, number, number][] = ps.map((p) => [p.tx, p.ty, p.tz]);
+      puntos.push([xCarrera + 0.6, 2.6, 1.08], [xHoy, 3.3, zHoy], [xHoy, 0, 2.4]);
+      for (const [x, y, z] of puntos) {
+        const xr = x * c - z * s;
+        const zr = x * s + z * c;
+        const yv = y * cp - zr * sp;
+        const k = DIST / (DIST + y * sp + zr * cp);
+        caja0.x0 = Math.min(caja0.x0, xr * k);
+        caja0.x1 = Math.max(caja0.x1, xr * k);
+        caja0.y0 = Math.min(caja0.y0, yv * k);
+        caja0.y1 = Math.max(caja0.y1, yv * k);
+      }
+    }
+
     let ancho = 0;
     let alto = 0;
     const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -213,20 +234,19 @@ function Temporada() {
       }
       const k = reducir ? 1 : 1 - Math.exp(-dt / 420);
       const yaw = -0.62 + (reducir ? 0 : Math.sin(t * 0.00012) * 0.22) + est.yawExtra;
-      const pitch = 0.42;
+      const pitch = PITCH;
       const angosto = ancho < 640;
-      // Girado, el ancho visible de la temporada es ~85 % del real: así cabe completa en el celular.
       const esc = Math.min(
-        ancho / (n * 0.62 * (angosto ? 0.92 : 1) + (angosto ? 0.6 : 1.4)),
-        alto / 3.9,
+        (ancho * (angosto ? 0.94 : 0.88)) / (caja0.x1 - caja0.x0),
+        (alto * 0.9) / (caja0.y1 - caja0.y0),
       );
-      const cx = ancho / 2;
-      const cy = alto * (angosto ? 0.66 : 0.68);
+      const cx = ancho / 2 - ((caja0.x0 + caja0.x1) / 2) * esc;
+      const cy = alto / 2 + ((caja0.y0 + caja0.y1) / 2) * esc;
       const cyw = Math.cos(yaw);
       const syw = Math.sin(yaw);
       const cp = Math.cos(pitch);
       const sp = Math.sin(pitch);
-      const dist = 16;
+      const dist = DIST;
       const proy = (x: number, y: number, z: number) => {
         const xr = x * cyw - z * syw;
         const zr = x * syw + z * cyw;
@@ -315,12 +335,12 @@ function Temporada() {
   const sueno = h.chequeo?.sueno?.toLocaleString("es-CL") ?? "—";
   const capitulos = [
     {
-      nombre: "El plan",
+      nombre: "Plan",
       titulo: `${h.semanas} semanas hasta su maratón`,
       texto: `Cada punto es un kilómetro: ${formatoNumero(h.total)} km en total. Las semanas van de izquierda a derecha; los colores son el tipo de sesión.`,
     },
     {
-      nombre: "Lo corrido",
+      nombre: "Lo hecho",
       titulo: `${formatoKm(h.hechos, 0)} ya corridos`,
       texto:
         "Lo que llega de Strava o del reloj se enciende. Lo que falta queda tenue. Así se ve, de un vistazo, si va al día.",
@@ -331,7 +351,7 @@ function Temporada() {
       texto: `Durmió ${sueno} horas y su pulso en reposo subió a ${h.chequeo?.fcReposo ?? "—"}. El umbral de hoy pasa a trote suave${h.quitados > 0 ? " y los kilómetros sobrantes salen de la semana (el montón blanco)" : ""}. Lo fuerte vuelve cuando el cuerpo esté listo.`,
     },
     {
-      nombre: "Su forma",
+      nombre: "Forma",
       titulo: `${formatoDuracion(h.antes)} → ${formatoDuracion(h.despues)}`,
       texto:
         "Comparando ritmo y pulso de sus rodajes, Umbral nota que está más en forma que cuando armó el plan: las sesiones fuertes que vienen (las que laten) se hacen más rápidas.",
@@ -374,7 +394,11 @@ function Temporada() {
       <div className="relative z-10 mx-auto -mt-6 max-w-3xl px-4 sm:-mt-10">
         <div className="rounded-3xl border border-border-strong bg-surface/90 p-5 backdrop-blur-md sm:p-6">
           <div className="flex items-center gap-2">
-            <div className="deslizable flex flex-1 gap-1.5" role="tablist" aria-label="Capítulos">
+            <div
+              className="grid flex-1 grid-cols-4 gap-1 sm:flex sm:gap-1.5"
+              role="tablist"
+              aria-label="Capítulos"
+            >
               {capitulos.map((x, i) => (
                 <button
                   key={x.nombre}
@@ -385,7 +409,7 @@ function Temporada() {
                     setCapitulo(i);
                     setPausa(true);
                   }}
-                  className="relative min-h-10 shrink-0 overflow-hidden rounded-full border border-border-strong px-3.5 text-sm font-medium text-text-muted aria-selected:border-text aria-selected:bg-text aria-selected:text-bg"
+                  className="relative min-h-10 shrink-0 overflow-hidden rounded-full border border-border-strong px-1 text-[0.8rem] font-medium whitespace-nowrap text-text-muted aria-selected:border-text aria-selected:bg-text aria-selected:text-bg sm:px-3.5 sm:text-sm"
                 >
                   {x.nombre}
                   {i === capitulo && !pausa ? (
