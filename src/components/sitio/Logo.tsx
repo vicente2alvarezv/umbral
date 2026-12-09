@@ -1,24 +1,27 @@
 import Link from "next/link";
 
-/** La marca: una línea de pulso que cruza un umbral (la raya horizontal). */
+/**
+ * La marca "Pista en U" (elegida el 2026-12-09): la U de Umbral dibujada como la curva de una
+ * pista de atletismo, con dos carriles. Versión gruesa para que se lea en tamaño pestaña.
+ */
 export function Marca({ className = "size-7" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
-      <rect width="32" height="32" rx="9" fill="#0f1219" />
+    <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
+      <rect width="64" height="64" rx="18" fill="#0f1219" />
       <path
-        d="M5 19.5h22"
+        d="M17 14v20a15 15 0 0 0 30 0V14"
+        fill="none"
         stroke="#d4ff3a"
-        strokeOpacity="0.35"
-        strokeWidth="1.6"
+        strokeWidth="6"
         strokeLinecap="round"
       />
       <path
-        d="M5 19.5h5.2l2.4-7.5 3.6 13 3-9.2 1.6 3.7H27"
+        d="M27 14v20a5 5 0 0 0 10 0V14"
         fill="none"
-        stroke="#d4ff3a"
-        strokeWidth="2.2"
+        stroke="#f4f5f1"
+        strokeOpacity="0.6"
+        strokeWidth="4"
         strokeLinecap="round"
-        strokeLinejoin="round"
       />
     </svg>
   );
