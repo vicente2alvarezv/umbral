@@ -44,3 +44,9 @@ Cada decisión con su razón. "Aprobada" = la persona la confirmó; "propuesta" 
   en 3D no se entendía. Tras dos rondas de propuestas, la persona eligió la metáfora del GPS: pasa algo
   (amaneciste cansado, quedó una sesión sin hacer, estás más rápido) y Umbral rehace el camino a la
   carrera, con capítulos que avanzan solos y pausa. Cifras del motor real sobre el atleta de ejemplo.
+- **D16 · Portada "Tu semana se reorganiza"** (aprobada por la persona el 2026-12-10; reemplaza a D12).
+  Tras tres rondas más, la persona pidió mostrar flexibilidad sin metáforas: pasa algo (llegaste
+  tarde, amaneciste mal, te enfermaste), se tacha lo que no fue, aparece "Recalculando…" y se
+  reorganizan la semana y el mes perdiendo lo mínimo. El plan sale del motor; los cambios de cada
+  caso son un ejemplo con las reglas del motor (src/components/portada/casos.ts). Pendiente: que
+  el motor reorganice de verdad los días y semanas siguientes (hoy ajusta el día y la semana).

@@ -13,7 +13,7 @@ import {
 import Link from "next/link";
 import { AjustesEjemplo } from "@/components/portada/AjustesEjemplo";
 import { BotonesPortada } from "@/components/portada/BotonesPortada";
-import { Recalculando } from "@/components/portada/Recalculando";
+import { Reorganiza } from "@/components/portada/Reorganiza";
 
 const PASOS = [
   {
@@ -78,16 +78,17 @@ export default function Home() {
           <div className="[grid-area:t] lg:self-end">
             <p className="etiqueta">Entrenador personal para correr</p>
             <h1 className="mt-4 text-[2.35rem] leading-[1.05] font-semibold tracking-[-0.045em] sm:text-6xl">
-              Como el GPS: si algo cambia, recalcula tu camino a la meta
+              ¿Un mal día? Tu semana se reorganiza sola
             </h1>
           </div>
           <div className="[grid-area:v] lg:self-center">
-            <Recalculando />
+            <Reorganiza />
           </div>
           <div className="[grid-area:x] lg:self-start">
             <p className="max-w-xl text-lg leading-relaxed text-text-muted">
-              Umbral lee cada carrera que subes a Strava o tu Garmin, y cómo amaneciste. Si dormiste
-              mal, te saltaste un día o vas más rápido, rehace tu semana y te dice por qué.
+              ¿No pudiste entrenar? ¿Amaneciste mal? Umbral tacha lo que no fue y reorganiza los
+              días que vienen, tu semana y tu mes, para que pierdas lo mínimo. Sin culpa y sin
+              amontonar sesiones.
             </p>
             <div className="mt-7">
               <BotonesPortada />
